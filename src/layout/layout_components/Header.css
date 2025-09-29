@@ -1,0 +1,71 @@
+:root{
+  --header-bg: #7a2508;
+  --btn-bg:    #5a1704;
+  --badge-bg:  #a33a13;
+  --text-on-dark: #fff;
+}
+
+/* BARRA A TUTTA LARGHEZZA */
+.header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;         /* copre tutta la viewport orizzontale */
+  width: 100vw;     /* bypassa qualsiasi wrapper furbo */
+  background-color: var(--header-bg);
+  height: 5.5rem;   /* altezza esatta del mock */
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  z-index: 1000;
+  margin: 0;        /* no margini, grazie */
+  padding: 0;       /* no padding esterno */
+}
+
+.header__inner{
+  width: 100%;
+  max-width: 1200px;   /* contenuto centrato */
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__title{
+  color: var(--text-on-dark);
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.header__cartBtn{
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  background-color: var(--btn-bg);
+  color: var(--text-on-dark);
+  border: none;
+  border-radius: 9999px;
+  padding: .9rem 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+
+.header__cartIcon{ display: grid; place-items: center; }
+.header__cartText{ font-weight: 700; font-size: 1.05rem; }
+
+.header__badge{
+  background-color: var(--badge-bg);
+  border-radius: 9999px;
+  padding: .25rem .6rem;
+  font-weight: 800;
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+/* spazio sotto la barra fixed, così il contenuto non ci finisce sotto */
+.page-content-spacer {
+  height: 5.5rem;
+}

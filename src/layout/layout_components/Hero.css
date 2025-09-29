@@ -1,0 +1,90 @@
+:root{
+  --page-bg: #2b2b2b;        /* deve combaciare con la sezione sotto l’hero */
+  --shadow-pad: 1.75rem;     /* spazio extra per non tagliare la box-shadow */
+}
+
+/* HERO full-bleed */
+.hero{
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: 28rem;
+  padding-bottom: var(--shadow-pad);   /* ← aggiunta: evita il taglio dell’ombra */
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;             /* l’immagine è nel ::after */
+}
+
+/* immagine: rotazione + zoom + inquadratura */
+.hero::after{
+  content: "";
+  position: absolute;
+  inset: -12rem -1rem -1rem -1rem;     /* bordo extra per la rotazione */
+  background: url("/Hero/hero-bg.jpg") center / cover no-repeat;
+  background-position: 56% 37%;
+  transform: rotate(-5.6deg) scale(1.12);
+  filter: brightness(.88);
+  z-index: -2;
+}
+
+/* velo per contrasto */
+.hero::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.26);
+  z-index: -1;
+}
+
+/* PANEL — abbassato parecchio */
+.hero__panel{
+  width: min(92vw, 55rem);
+  margin: 13.6rem auto 0;
+  padding: 2.3rem 2.8rem;
+  background: #3f3f3f;
+  color: #fff;
+  text-align: center;
+  border-radius: 16px;
+  box-shadow: 0 22px 34px rgba(0,0,0,.5);
+  position: relative;
+  z-index: 1;
+}
+
+.hero__title{
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.hero__subtitle{
+  margin: .55rem 0;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  opacity: .97;
+}
+
+/* CUT — compensato per la nuova padding-bottom */
+.hero__cut{
+  position: absolute;
+  left: -60vw;
+  bottom: calc(-22rem - var(--shadow-pad));  /* ← spostato giù quanto lo “spazio ombra” */
+  width: 240vw;
+  height: 24rem;
+  background: var(--page-bg);
+  transform: rotate(-3.7deg) translateY(2px);
+  transform-origin: left bottom;
+  z-index: 0;
+}
+
+/* Ritocchi responsive */
+@media (min-width: 1400px){
+  .hero{ height: 29rem; }
+  .hero__panel{ margin-top: 14.4rem; }
+  .hero__cut{ bottom: calc(-24rem - var(--shadow-pad)); height: 26rem; transform: rotate(-2.8deg) translateY(2px); }
+}
+
+@media (max-width: 900px){
+  .hero{ height: 25rem; }
+  .hero__panel{ margin-top: 12.4rem; padding: 2rem 1.6rem; }
+  .hero__cut{ bottom: calc(-19rem - var(--shadow-pad)); height: 21rem; transform: rotate(-3.2deg) translateY(2px); }
+}
